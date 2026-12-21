@@ -7,7 +7,7 @@ const Members=(()=>{
  const money=n=>new Intl.NumberFormat(locale()).format(n)+' FCFA';
  const durationLabel=n=>n+t(' mois',n===1?' month':' months');
  const resetCheckout=()=>document.dispatchEvent(new Event('canal-profile'));
- let member=null,challenge=null,confirmed=null,draft={},locked=false;
+ let member=null,challenge=null,draft={},locked=false;
  const cityLoads=new Map();
  const store=MemberStore;
  const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -134,7 +134,6 @@ const Members=(()=>{
  const action=(id,label)=>`<button type="button" class="link secondary" data-member="${id}">${label}</button>`;
  function form(register,via='email'){
    const id=draft.country||'CG';
-   const completing=register&&!!confirmed;
    const input=(name,label,type='text',required=true)=>`<label>${label}<input name="${name}" type="${type}" maxlength="${type==='email'?160:45}" value="${escape(draft[name])}" ${required?'required':''}></label>`;
    const country=`<label>${t('Pays','Country')}<select id="memberCountry" name="country">${countryOptions(id)}</select></label>`;
    const phoneInput=`<label>${t('Téléphone','Phone')}<span class="member-tel"><b id="dial">${prefix(id)}</b><input type="tel" name="phoneInput" required maxlength="24" value="${escape(draft.phoneInput)}" placeholder="${id==='CG'?'06 123 45 67':''}"></span></label>`;
@@ -145,22 +144,14 @@ const Members=(()=>{
     ${phoneInput}${input('email','E-mail','email',via==='email')}
     </div><label>${t('Numéro d’abonnement (facultatif)','Subscription number (optional)')}<input name="box" type="text" autocapitalize="characters" maxlength="16" pattern="[a-zA-Z0-9]{6,16}" value="${escape(draft.box)}" placeholder="B1234567"></label>
     <label class="consent"><input type="checkbox" name="reminders" ${draft.reminders?'checked':''}><span>${t('Simuler un e-mail et un SMS 7 jours avant l’échéance, puis un e-mail chaque semaine à partir de 7 jours après expiration.','Simulate email and SMS 7 days before expiry, then weekly emails starting 7 days after expiry.')}</span></label>`;
-   const method=register&&!completing?'<fieldset><legend>'+t('Vérifier mon compte par','Verify my account by')+'</legend>'+channel+'</fieldset>':'';
-   const intro=completing
-     ? '<p class="sandbox-note">'+t('Code accepté. Ce contact est nouveau sur ce navigateur. Complétez votre profil de démonstration avec des données fictives.','Code accepted. This contact is new to this browser. Complete your demo profile with fictional details.')+'</p>'
-     : localNote();
-   display(completing?t('Compléter mon profil','Complete my profile'):register?t('S’inscrire','Sign up'):t('Se connecter','Sign in'),
-     intro+`<form class="member-form" id="memberForm" autocomplete="off" data-register="${register}">
+   const method=register?'<fieldset><legend>'+t('Vérifier mon compte par','Verify my account by')+'</legend>'+channel+'</fieldset>':'';
+   display(register?t('S’inscrire','Sign up'):t('Se connecter','Sign in'),
+     localNote()+`<form class="member-form" id="memberForm" autocomplete="off" data-register="${register}">
      ${register?names+method:channel+(via==='email'?input('email',t('Adresse e-mail','Email address'),'email'):country+phoneInput)}
-     <button class="primary">${completing?t('Créer mon compte','Create my account'):t('Afficher le code de test','Show test code')}</button>
-     </form>`+(completing?action('changeContact',t('Utiliser un autre contact','Use a different contact')):register?action('login',t('Déjà un compte ? Se connecter','Already registered? Sign in')):action('register',t('S’inscrire','Sign up'))));
+     <button class="primary">${t('Afficher le code de test','Show test code')}</button>
+     </form>`+(register?action('login',t('Déjà un compte ? Se connecter','Already registered? Sign in')):action('register',t('S’inscrire','Sign up'))));
    if(!register){if(via==='phone')cityOptions(false);return;}
-   if(completing){
-     const input=$('#memberForm').elements[via==='phone'?'phoneInput':'email'];
-     input.readOnly=true;
-     if(via==='phone')$('#memberCountry').disabled=true;
-   }
-   if(!completing&&!draft.firstname)$('#memberForm').insertAdjacentHTML('afterbegin',`<button class="link" type="button" data-member="example">${t('Utiliser un profil fictif','Use sample details')}</button>`);
+   if(!draft.firstname)$('#memberForm').insertAdjacentHTML('afterbegin',`<button class="link" type="button" data-member="example">${t('Utiliser un profil fictif','Use sample details')}</button>`);
    bindCities();cityOptions(false);
  }
  function normalized(number,country){
@@ -169,30 +160,43 @@ const Members=(()=>{
    if(!/^[+0-9 ()-]+$/.test(raw)||!n?.isPossible()||'+'+n.countryCallingCode!==prefix(country))return null;
    return n.number;
  }
- function send(field,value,register){
-   const data=store.request();
-   challenge={...data,field,value,register};
+ function unknownContact(field){
+   challenge=null;
+   form(false,field);
+   fail(t('Aucun compte trouvé dans ce navigateur. Vérifiez votre e-mail ou votre numéro, ou choisissez « S’inscrire ».','No account found in this browser. Check your email or phone number, or choose “Sign up”.'));
+ }
+ async function send(field,value,register){
+   const current=$('#dialogTitle');
+   try{
+     const data=await store.request(field,value,register);
+     if(!dialog.open||!current.isConnected)return;
+     challenge=data;
+   }catch(e){
+     if(!dialog.open||!current.isConnected)return;
+     if(e.message==='unknown')return unknownContact(field);
+     throw e;
+   }
    display(t('Code de confirmation','Confirmation code'),
      `<p class="member-sub">${field==='phone'?'SMS':'E-mail'} · ${escape(value)}</p>`+
-     `<p class="sandbox-note">${t('Code de test local, valable 5 minutes. Aucun message envoyé.','Local test code, valid for 5 minutes. No message sent.')} <strong id="previewCode">${data.sample}</strong></p>`+
+     `<p class="sandbox-note">${t('Code de test local, valable 5 minutes. Aucun message envoyé.','Local test code, valid for 5 minutes. No message sent.')} <strong id="previewCode">${challenge.sample}</strong></p>`+
      `<form id="checkCode" class="member-form" autocomplete="off"><label>${t('Code','Code')}<input name="token" class="otp" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off"></label>
      <button class="primary">${t('Confirmer','Confirm')}</button></form>`+action('resend',t('Nouveau code','New code'))+action('back',t('Retour','Back')));
    $('#checkCode input').focus();
  }
- async function createProfile(){
+ async function createProfile(verifiedField){
    try{
      const saved=await store.save(draft);
      if(dialog.open)activate(saved);
    }catch(e){
      if(e.name!=='ConstraintError')throw e;
-     if(!dialog.open||!confirmed)return;
-     const field=confirmed.field==='email'?'phone':'email';
+     if(!dialog.open)return;
+     const field=verifiedField==='email'?'phone':'email';
      draft.phoneInput=draft.phone.slice(prefix(draft.country).length);
-     form(true,confirmed.field);
+     form(true,verifiedField);
      fail(field==='phone'
        ?t('Ce numéro est déjà utilisé. Modifiez-le ou connectez-vous avec ce numéro.','This phone number is in use. Change it or sign in with that number.')
        :t('Cet e-mail est déjà utilisé. Modifiez-le ou connectez-vous avec cette adresse.','This email is in use. Change it or sign in with that address.'));
-     $('#memberError').insertAdjacentHTML('beforeend','<br>'+action('useExisting',t('Se connecter au compte existant','Sign in to the existing account')));
+     $('#memberError').insertAdjacentHTML('beforeend','<br>'+action(field==='phone'?'loginPhone':'loginEmail',t('Se connecter au compte existant','Sign in to the existing account')));
    }
  }
  async function submit(formElement){
@@ -202,8 +206,9 @@ const Members=(()=>{
      let identity;
      try{identity=await store.verify(c,fields.token)}
      catch(e){
-       if(e.message!=='exists')throw e;
        if(!dialog.open||challenge!==c)return;
+       if(e.message==='unknown')return unknownContact(c.field);
+       if(e.message!=='exists')throw e;
        challenge=null;
        if(c.field==='phone')draft.phoneInput=draft.phone.slice(prefix(draft.country).length);
        form(false,c.field);
@@ -211,16 +216,11 @@ const Members=(()=>{
      }
      if(!dialog.open||challenge!==c)return;
      challenge=null;
-     if(identity)return activate(identity);
-     confirmed={field:c.field,value:c.value};
-     if(c.register)return createProfile();
-     draft={...draft,box:$('#box-number').value.trim().toUpperCase()};
-     if(c.field==='email')draft.email=c.value;
-     return form(true,c.field);
+     if(c.register)return createProfile(c.field);
+     return activate(identity);
    }
    const register=formElement.dataset.register==='true';
-   const field=confirmed?.field||fields.via||'email';
-   if(confirmed?.field==='phone')fields.country=draft.country;
+   const field=fields.via||'email';
    const phone=fields.phoneInput&&normalized(fields.phoneInput,fields.country);
    if((register||field==='phone')&&!phone)return fail(t('Vérifiez le numéro et son indicatif.','Check the phone number and dialling code.'));
    const email=(fields.email||'').trim().toLowerCase();
@@ -233,10 +233,6 @@ const Members=(()=>{
      if(reminders&&!email)return fail(t('Ajoutez un e-mail pour recevoir les rappels.','Add an email address for reminders.'));
      draft={firstname,lastname,country:fields.country,city,phone,email:email||null,reminders,box};
      if(!email)delete draft.email;
-     if(confirmed){
-       if(confirmed.value!==draft[confirmed.field])return fail(t('Contact modifié. Demandez un nouveau code.','Contact changed. Request a new code.'));
-       return createProfile();
-     }
    }else draft=fields;
    await send(field,field==='phone'?phone:email,register);
  }
@@ -294,7 +290,7 @@ const Members=(()=>{
  }
  function activate(p,close=true){
    if(p)store.signIn(p);
-   member=p||null;confirmed=challenge=null;draft={};
+   member=p||null;challenge=null;draft={};
    if(close&&dialog.open)dialog.close();
    status();resetCheckout();
  }
@@ -302,13 +298,8 @@ const Members=(()=>{
    switch(name){
     case 'profile':
     case 'menu':if(member)return profile();return;
-    case 'changeContact':
-    case 'useExisting':{
-      const via=name==='changeContact'?confirmed.field:confirmed.field==='phone'?'email':'phone';
-      if(draft.phone)draft.phoneInput=draft.phone.slice(prefix(draft.country).length);
-      confirmed=challenge=null;
-      return form(false,via);
-    }
+    case 'loginPhone':return form(false,'phone');
+    case 'loginEmail':return form(false,'email');
     case 'example':draft={firstname:'Aline',lastname:'Exemple',city:'Brazzaville',country:'CG',phoneInput:'060000000',email:'aline@example.com',box:'B1234567'};return form(true);
     case 'preview':return showReminders();
     case 'renew':dialog.close();return resetCheckout();
@@ -319,9 +310,14 @@ const Members=(()=>{
     case 'erase':await store.remove(member);return activate(null);
    }
 
-   confirmed=challenge=null;draft={};
-   if(name==='register')draft.box=$('#box-number').value.trim().toUpperCase();
-   form(name==='register');
+   challenge=null;draft={};
+   if(name==='register'){
+     const login=$('#memberForm[data-register="false"]');
+     if(login)draft=Object.fromEntries(new FormData(login));
+     draft.box=$('#box-number').value.trim().toUpperCase();
+     return form(true,draft.via);
+   }
+   form(false);
  }
  async function guarded(fn){
    if(locked||document.body.classList.contains("checkout-busy"))return;
@@ -336,7 +332,7 @@ const Members=(()=>{
      if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();
    }});
    document.addEventListener('click',e=>{const b=e.target.closest('[data-member]');if(b)guarded(()=>click(b.dataset.member))});
-   dialog.addEventListener('close',()=>{if(dialog.open)return;draft={};confirmed=challenge=null;$('#modalBody').replaceChildren()});
+   dialog.addEventListener('close',()=>{if(dialog.open)return;draft={};challenge=null;$('#modalBody').replaceChildren()});
    dialog.addEventListener('change',e=>{
 
      const f=e.target.form;
@@ -345,7 +341,7 @@ const Members=(()=>{
        if(f.dataset.register==='true')f.elements.email.required=e.target.value==='email'||f.elements.reminders.checked;
        else {draft=Object.fromEntries(new FormData(f));form(false,e.target.value)}
      }
-     if(e.target.name==='reminders')f.elements.email.required=e.target.checked||(confirmed?.field||f.elements.via?.value)==='email';
+     if(e.target.name==='reminders')f.elements.email.required=e.target.checked||f.elements.via.value==='email';
      if(e.target.id==='remindMe')guarded(async()=>{
        if(e.target.checked&&!member.email){e.target.checked=false;return fail(t('Une adresse e-mail est nécessaire pour les rappels.','An email address is required for reminders.'))}
        try{member=await store.setReminders(member,e.target.checked);profile()}catch(err){e.target.checked=!e.target.checked;throw err}

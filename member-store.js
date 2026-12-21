@@ -34,9 +34,11 @@ const MemberStore=(()=>{
    const id=sessionStorage.getItem(key);
    return id?local('id',id):null;
  }
- function request(){
+ async function request(field,value,register){
+   const account=register?null:await local(field,value);
+   if(!register&&!account)throw Error('unknown');
    const sample=String(crypto.getRandomValues(new Uint32Array(1))[0]%1000000).padStart(6,'0');
-   return {sample,until:Date.now()+300000,attempts:0};
+   return {field,value,register,accountId:account?.id,sample,until:Date.now()+300000,attempts:0};
  }
  async function verify(challenge,token){
    const {field,value}=challenge;
@@ -44,7 +46,8 @@ const MemberStore=(()=>{
    if(challenge.sample!==token)throw Error('code');
    challenge.until=0;
    const existing=await local(field,value);
-   // An unused contact can complete a new profile after the code check.
+   // A profile may have been removed or replaced in another tab.
+   if(!challenge.register&&(!existing||existing.id!==challenge.accountId))throw Error('unknown');
    if(existing&&challenge.register)throw Error('exists');
    return existing;
  }

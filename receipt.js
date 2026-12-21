@@ -170,7 +170,7 @@
 
     rule(674);
     text(t('Service client','Customer service'),inner,731,13,bold);
-    text('5500',inner,764,28,bold,'left',PDFLib.rgb(235/255,112/255,0));
+    text('5500',inner,764,28,bold,'left',PDFLib.rgb(88/255,52/255,199/255));
     const cell = 3, qrSize = (websiteQR.length + 8) * cell, qrX = right - qrSize;
     text('CANALBOX Congo',qrX-8,732,13,bold,'right');
     text('canalbox.cg',qrX-8,752,12,book,'right');
