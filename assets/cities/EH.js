@@ -1,0 +1,2 @@
+/* GeoNames CC BY 4.0 | see ../geonames-SOURCE.txt */
+window.canalPlaces??={};window.canalPlaces.EH=["Agti el Ghazi","Al Mahbas","Amgala","Bir Anzarane","Bir Ganduz","Bir Ghandouz","Bir Lehlou","Boujdour","Bu Craa","Dakhla","Daoura","Dchira","El Aargub","El Marsa","Foum el Oued","Haouza","Hasi Gueleita","Jraifia","La Güera","Laayoune","Lemsid","Meharrize","Mijek","Oum Dreyga","Tichla","Tifariti","Uad Damran","Zug"];

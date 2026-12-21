@@ -56,7 +56,7 @@
     if (!/^[A-Z0-9]{6,16}$/.test(data.box) || !/^DEMO-(?:CB|YANO)-[A-Z0-9-]+$/.test(data.reference) || !payment.validPhone(data.phone) || !['mtn','airtel'].includes(data.provider) || typeof data.completedAt !== 'string' || !Number.isFinite(date.getTime())) {
       throw new TypeError('Incomplete receipt data');
     }
-    const amount = payment.calculate(data.offer, data.months);
+    const amount = payment.quote(data.offer, data.months, data.previous ?? 0);
     const offer = payment.offers[data.offer];
     const months = lang === 'fr' ? `${data.months} mois` : `${data.months} month${data.months > 1 ? 's' : ''}`;
     const money = value => clean(`${new Intl.NumberFormat(locale).format(value)} FCFA`);
@@ -110,9 +110,28 @@
     text(t('Réabonnement fibre','Fibre renewal'),inner,270);
     text(t('Internet illimité','Unlimited internet'),inner,288);
     text(t('DESTINATAIRE','RECIPIENT'),end,225,12,bold,'right');
-    text(t('Abonné n° ','Subscriber No. ')+data.box,end,250,14,bold,'right');
-    text(t('Offre ','Plan · ')+offer.name,end,270,12,book,'right');
-    text(t('Durée','Duration')+' · '+months,end,288,12,book,'right');
+    const name = String(data.name || '').replace(/[\u0000-\u001f\u007f]/g,' ').trim().slice(0,100);
+    if (name) {
+      try {
+        const size = Math.min(14, 238 / bold.widthOfTextAtSize(name, 1));
+        if (size < 9) throw new Error('Wide name');
+        text(name,end,249,size,bold,'right');
+      } catch {
+        // Keep scripts outside WinAnsi intact, using the browser's font fallback.
+        const canvas = document.createElement('canvas');
+        canvas.width = 1440; canvas.height = 126;
+        const ctx = canvas.getContext('2d');
+        ctx.font = 'bold 78px Georgia, serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(name,1430,88,1420);
+        const image = await doc.embedPng(canvas.toDataURL());
+        page.drawImage(image,{x:end-240,y:height-255,width:240,height:21});
+      }
+    }
+    const offset = name ? 18 : 0;
+    text(t('Abonné n° ','Subscriber No. ')+data.box,end,250+offset,name?12:14,bold,'right');
+    text(t('Offre ','Plan · ')+offer.name,end,270+offset,12,book,'right');
+    text(t('Durée','Duration')+' · '+months,end,288+offset,12,book,'right');
 
     const monthly = 291, period = 389;
     shade(left,337,right-left,33,gray);
@@ -136,13 +155,18 @@
     const totalsLeft = 268;
     text(t('Abonnement','Subscription'),totalsLeft,490,12,bold);
     text(money(amount.subtotal),end,490,12,book,'right');
-    text(t('Frais','Fees'),totalsLeft,516,12,bold);
-    text(money(amount.fees),end,516,12,book,'right');
-    shade(totalsLeft-10,535,right-totalsLeft+10,40,gray);
-    text(t('TOTAL PAYÉ (SIMULATION)','TOTAL PAID (SIMULATION)'),totalsLeft,560,11.5,bold);
-    text(money(amount.total),end,560,14,bold,'right');
+    const shift = amount.discount ? 26 : 0;
+    if (amount.discount) {
+      text(t('Remise fidélité (15 %)','Loyalty discount (15%)'),totalsLeft,516,12,bold);
+      text('- '+money(amount.discount),end,516,12,book,'right');
+    }
+    text(t('Frais','Fees'),totalsLeft,516+shift,12,bold);
+    text(money(amount.fees),end,516+shift,12,book,'right');
+    shade(totalsLeft-10,535+shift,right-totalsLeft+10,40,gray);
+    text(t('TOTAL PAYÉ (SIMULATION)','TOTAL PAID (SIMULATION)'),totalsLeft,560+shift,11.5,bold);
+    text(money(amount.total),end,560+shift,14,bold,'right');
     text(t('Démonstration uniquement. Aucun débit ni réabonnement réel.',
-           'Demonstration only. No charge or actual renewal.'),inner,616,10,book,'left',PDFLib.rgb(.32,.32,.32));
+           'Demonstration only. No charge or actual renewal.'),inner,628,10,book,'left',PDFLib.rgb(.32,.32,.32));
 
     rule(674);
     text(t('Service client','Customer service'),inner,731,13,bold);

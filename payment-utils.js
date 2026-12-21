@@ -31,7 +31,15 @@
     const fees = calculateFees(subtotal);
     return { subtotal, fees, total: subtotal + fees };
   }
-  const api = Object.freeze({ offers, phoneDigits, formatPhone, detectProvider, validPhone, calculateFees, calculate });
+  function quote(offerId, months, previous = 0) {
+    if (!Number.isSafeInteger(previous) || previous < 0) throw new RangeError('Invalid purchase count');
+    const { subtotal } = calculate(offerId, months);
+    const discount = previous % 6 === 5 ? Math.round(subtotal * 0.15) : 0;
+    const net = subtotal - discount;
+    const fees = calculateFees(net);
+    return { subtotal, discount, net, fees, total: net + fees };
+  }
+  const api = Object.freeze({ quote, offers, phoneDigits, formatPhone, detectProvider, validPhone, calculateFees, calculate });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.CanalboxPayment = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

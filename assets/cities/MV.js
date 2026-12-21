@@ -1,0 +1,2 @@
+/* GeoNames CC BY 4.0 | see ../geonames-SOURCE.txt */
+window.canalPlaces??={};window.canalPlaces.MV=["Buruni","Dhihdhoo","Diyamigili","Eydhafushi","Felidhoo","Fonadhoo","Funadhoo","Fuvahmulah","Gadhdhoo","Guraidhoo","Hithadhoo","Hulhumale","Kudahuvadhoo","Kulhudhuffushi","Maafaru","Maafushi","Madifushi","Mahibadhoo","Male","Manadhoo","Meedhoo","Muli","Naifaru","Nilandhoo","Open Stage","Thinadhoo","Thulusdhoo","Un’goofaaru","Vaadhoo","Veymandoo","Viligili","Vilufushi"];

@@ -1,0 +1,2 @@
+/* GeoNames CC BY 4.0 | see ../geonames-SOURCE.txt */
+window.canalPlaces??={};window.canalPlaces.KW=["Abu Al Hasaniya","Abu Fatira","Ad Dasmah","Al Aḩmadī","Al Faḩāḩīl","Al Farwānīyah","Al Finţās","Al Funayţīs","Al Jahrā’","Al Mahbūlah","Al Manqaf","Al Murqāb","Al Wafrah","Al-Masayel","Ar Rābiyah","Ar Riqqah","Ar Rumaythīyah","As Sālimīyah","Ash Shāmīyah","Az Zawr","Bayān","Ḩawallī","Janūb as Surrah","Kuwait City","Mazāri‘ al ‘Abdalī","Mubārak al Kabīr","Salwá","Şabāḩ as Sālim"];

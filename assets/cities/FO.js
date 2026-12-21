@@ -1,0 +1,2 @@
+/* GeoNames CC BY 4.0 | see ../geonames-SOURCE.txt */
+window.canalPlaces??={};window.canalPlaces.FO=["Argir","Eiði","Eystur","Fuglafjørður","Hov","Hoyvík","Hvalba","Kirkja","Klaksvík","Kollafjørður","Kunoy","Kvívík","Leirvík","Miðvágur","Norðragøta","Porkeri","Runavík","Saltangará","Sandavágur","Sandur","Skálavík","Skáli","Skopun","Skúvoy","Strendur","Sørvágur","Toftir","Tórshavn","Trongisvágur","Tvøroyri","Vágur","Vestmanna","Við Sjógv","Viðareiði","Ytri Skáli"];

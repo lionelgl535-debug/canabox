@@ -36,3 +36,20 @@ test('Congolese numbers accept national and international paste and detect reque
   for (const input of ['', '06', '06808608', '078086081', '0680860811']) assert.equal(payment.validPhone(input), false);
   assert.equal(payment.detectProvider('078086081'), null);
 });
+
+test('loyalty applies once every six purchases before rounding fees, not per month', () => {
+  for (let previous = 0; previous < 13; previous++) {
+    const reward = previous === 5 || previous === 11;
+    for (const [id, plan] of Object.entries(payment.offers)) {
+      for (const months of [1, 2, 3]) {
+        const q = payment.quote(id, months, previous);
+        assert.equal(q.subtotal, plan.price * months);
+        assert.equal(q.discount, reward ? Math.round(q.subtotal * .15) : 0);
+        assert.equal(q.net, q.subtotal - q.discount);
+        assert.equal(q.total, q.net + payment.calculateFees(q.net));
+      }
+    }
+  }
+  assert.equal(payment.quote('fit',1,5).total,13296);
+  assert.throws(()=>payment.quote('fit',1,-1), RangeError);
+});

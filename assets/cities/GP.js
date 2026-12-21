@@ -1,0 +1,2 @@
+/* GeoNames CC BY 4.0 | see ../geonames-SOURCE.txt */
+window.canalPlaces??={};window.canalPlaces.GP=["Anse-Bertrand","Baie-Mahault","Baillif","Basse-Terre","Beauséjour","Capesterre-Belle-Eau","Deshaies","Gourbeyre","Grand-Bourg","Lamentin","Le Gosier","Le Moule","Les Abymes","Petit-Bourg","Petit-Canal","Petites Anses","Pointe-à-Pitre","Pointe-Noire","Port-Louis","Saint-Claude","Saint-François","Sainte-Anne","Sainte-Rose","Trois-Rivières","Vieux-Habitants"];

@@ -1,0 +1,2 @@
+/* GeoNames CC BY 4.0 | see ../geonames-SOURCE.txt */
+window.canalPlaces??={};window.canalPlaces.SR=["Albina","Alkmaar","Beekhuizen","Benzdorp (Monte Hermon)","Blauwgrond","Brokopondo","Brownsweg","Calcutta","Flora","Glasgow","Groningen","Jarikaba","Kampong Baroe","Latour","Lelydorp","Livorno","Mariënburg","Meerzorg","Moengo","Munder Buiten","Nieuw Amsterdam","Nieuw Nickerie","Onverwacht","Paradijs","Paramaribo","Pontbuiten","Powakka","Rainville","Tamanredjo","Tammenga","Totness","Van Pettenpolder","Wageningen","Weg naar Zee","Welgelegen"];

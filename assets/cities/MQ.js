@@ -1,0 +1,2 @@
+/* GeoNames CC BY 4.0 | see ../geonames-SOURCE.txt */
+window.canalPlaces??={};window.canalPlaces.MQ=["Basse-Pointe","Ducos","Fort-de-France","Grand'Rivière","L'Ajoupa-Bouillon","La Trinité","Le François","Le Gros-Morne","Le Lamentin","Le Lorrain","Le Marin","Le Morne-Rouge","Le Robert","Le Vauclin","Les Trois-Îlets","Rivière-Pilote","Saint-Esprit","Saint-Joseph","Saint-Pierre","Sainte-Anne","Sainte-Luce","Sainte-Marie","Schoelcher"];

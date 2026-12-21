@@ -1,0 +1,2 @@
+/* GeoNames CC BY 4.0 | see ../geonames-SOURCE.txt */
+window.canalPlaces??={};window.canalPlaces.TG=["Adéta","Afanyangan","Agou Gadzépé","Amlamé","Aného","Anié","Atakpamé","Badou","Bafilo","Bassar","Blitta","Danyi-Apéyémé","Dapaong","Elavagnon","Guérin-Kouka","Kandé","Kara","Kévé","Kouniohou","Kpalimé","Lomé","Mandouri","Mango","Niamtougou","Notsé","Pagouda","Sinkassé","Sokodé","Sotouboua","Tabligbo","Tandjouaré","Tchamba","Tohoun","Tsévié","Vogan"];

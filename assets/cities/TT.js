@@ -1,0 +1,2 @@
+/* GeoNames CC BY 4.0 | see ../geonames-SOURCE.txt */
+window.canalPlaces??={};window.canalPlaces.TT=["Arima","Arouca","California","Chaguanas","Claxton Bay","Couva","Debe","Diego Martin","Gasparillo","Laventille","Marabella","Mon Repos","Mucurapo","Paradise","Peñal","Petit Valley","Point Fortin","Port of Spain","Princes Town","Rio Claro","San Fernando","Sangre Grande","Scarborough","Siparia","Tabaquite","Talparo","Tunapuna"];

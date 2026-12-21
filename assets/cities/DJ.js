@@ -1,0 +1,2 @@
+/* GeoNames CC BY 4.0 | see ../geonames-SOURCE.txt */
+window.canalPlaces??={};window.canalPlaces.DJ=["Adailou","Airolaf","Alaïli Ḏaḏḏa‘","Ali Oune","Ali Sabih","Arta","Assa Hougoud","Balbala","Chabelley","Damêrdjôg","Dasbiyo","Dikhil","Djibouti","Dorra","Egahlou","Gâlâfi","Gorabous","Goubétto","Guelile","Holhol","Khôr Angar","Koûta Boûyya","Loyada","Médého","Obock","Ouê‘a","Randa","Tadjoura","Waddi","Yoboki","‘Ali ‘Addé","‘As ‘Êla"];

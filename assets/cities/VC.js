@@ -1,0 +1,2 @@
+/* GeoNames CC BY 4.0 | see ../geonames-SOURCE.txt */
+window.canalPlaces??={};window.canalPlaces.VC=["Barrouallie","Biabou","Bottle and Glass","Byera Village","Calliaqua","Chateaubelair","Diamond","Dovers","Edinboro","Friendly Village","Georgetown","Gomea","Greiggs","Kingstown","Layou","New Montrose","Old Montrose","Peruvian Vale","Petit Bordel","Port Elizabeth","Questelles","Redemption","Rosehall","Sion Hill","Vermont"];

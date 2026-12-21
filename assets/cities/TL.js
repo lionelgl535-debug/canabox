@@ -1,0 +1,2 @@
+/* GeoNames CC BY 4.0 | see ../geonames-SOURCE.txt */
+window.canalPlaces??={};window.canalPlaces.TL=["Abo","Aileu","Ainaro","Aissirimou","Atauro","Atsabe","Barique","Baukau","Bobonaro","Dare","Dili","Fohorem","Gleno","Hatoudo","Irabin de Baixo","Lautem","Lifau","Likisá","Lospalos","Luro","Maliana","Manatutu","Maubara","Metinaro","Pante Makasar","Same","Suai","Tilomar","Tutuala","Venilale","Viqueque"];

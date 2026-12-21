@@ -1,0 +1,2 @@
+/* GeoNames CC BY 4.0 | see ../geonames-SOURCE.txt */
+window.canalPlaces??={};window.canalPlaces.GU=["Adacao","Agana Heights Village","Agat Village","Anao","Apotgan","Apra Harbor","Asan","Asan-Maina Village","Barrigada Village","Chaguian","Chalan Pago-Ordot Village","Dededo Village","Hagåtña","Hagåtña Village","Inarajan Village","Ipan","Mangilao Village","Merizo Village","Mongmong-Toto-Maite Village","Piti Village","Santa Rita Village","Sinajana Village","Talofofo Village","Tamuning","Tamuning-Tumon-Harmon Village","Umatac Village","Yigo Village","Yona Village"];

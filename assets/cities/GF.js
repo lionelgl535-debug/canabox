@@ -1,0 +1,2 @@
+/* GeoNames CC BY 4.0 | see ../geonames-SOURCE.txt */
+window.canalPlaces??={};window.canalPlaces.GF=["Apatou","Awala-Yalimapo","Bellevue","Cayenne","Charvein","Grand-Santi","Iracoubo","Javouhey","Kourou","Macouria","Mana","Maripasoula","Matoury","Régina","Rémire","Rémire-Montjoly","Résidence Arc-en-Ciel","Résidence Cogneau-Larivot","Roura","Saint-Georges","Saint-Laurent-du-Maroni","Sinnamary","Tonate"];

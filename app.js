@@ -7,10 +7,10 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const copy = {
     fr: {
-      pageTitle: 'Réabonnez-vous — CANALBOX Congo', skip: 'Aller au formulaire', backSite: 'Retour au site', back: 'Retour', unlimited: 'ILLIMITÉ.', intro: 'Votre connexion continue.', subscriberSpace: 'CANALBOX — ESPACE ABONNÉ', campaignTitle: 'Votre connexion passe à la vitesse supérieure !', renewal: 'RÉABONNEMENT', stepBox: 'Ma box', stepPlan: 'Mon offre', stepPay: 'Paiement', boxTitle: 'Réabonnez-vous.', boxLabel: 'Votre numéro CANALBOX', boxHint: 'Saisissez votre numéro sans le préfixe ALCL / ZTEG.', forgotTitle: 'Numéro d’abonnement oublié ?', boxValidate: 'Valider mon numéro', privacy: 'Vos données restent confidentielles.', planTitle: 'À votre rythme.', planIntro: 'Votre offre. Votre durée. Votre liberté.', edit: 'Modifier', offerLabel: 'Choisissez votre offre', perMonth: '/mois', durationLabel: 'Durée du réabonnement', phoneLabel: 'Votre numéro Mobile Money', phoneHint: '9 chiffres, commençant par 06, 05 ou 04.', providerLabel: 'Moyen de paiement', mtnPrefix: 'Numéros 06', airtelPrefix: 'Numéros 05 / 04', operatorHint: 'L’opérateur est sélectionné automatiquement.', next: 'Suivant', reviewTitle: 'Tout est prêt.', reviewIntro: 'Un dernier regard avant de continuer.', yourOffer: 'VOTRE OFFRE', boxLabelShort: 'Numéro CANALBOX', paymentVia: 'Paiement via', phoneLabelShort: 'Numéro de téléphone', fees: 'Frais', total: 'Total à payer', pay: 'Payez', demoNote: 'Simulation de paiement. Aucun montant ne sera débité.', editDetails: 'Modifier mes informations', simulation: 'SIMULATION', processingTitle: 'Un petit instant.', processingOne: 'Préparation de votre paiement…', processingTwo: 'Simulation de la confirmation Mobile Money…', processingThree: 'Finalisation de votre récapitulatif…', simulationDone: 'SIMULATION TERMINÉE', successTitle: 'Et c’est reparti.', successIntro: 'Votre paiement a été simulé avec succès.', reference: 'Référence de démonstration', successNote: 'Aucun débit ni réabonnement réel n’a été effectué.', restart: 'Nouveau réabonnement', downloadReceipt: 'Télécharger le reçu PDF', receiptPreparing: 'Préparation du reçu…', receiptReady: 'Votre reçu PDF est prêt.', receiptError: 'Le reçu n’a pas pu être préparé. Veuillez réessayer.', footerSignature: 'La fibre nous rapproche.', needHelp: 'Besoin d’un coup de main ?', letsFind: 'RETROUVONS-NOUS', forgotDescription: 'Renseignez le numéro de téléphone associé à votre abonnement.', recoveryPhone: 'Votre numéro de téléphone', findNumber: 'Retrouver mon numéro', sampleNumber: 'Numéro d’exemple pour la démonstration', useNumber: 'Utiliser ce numéro', agencyNote: 'Si vous ne vous souvenez pas du numéro de téléphone fourni, passez en agence.', findAgency: 'Trouver une agence', recoveryDemo: 'Démonstration : aucun compte client n’est consulté.', languageLabel: 'Choisir la langue', languageList: 'Langue', stepsLabel: 'Étapes du réabonnement', close: 'Fermer', boxPlaceholder: 'Ex. B1234567', boxEmpty: 'Entrez votre numéro CANALBOX pour continuer.', boxPrefix: 'Retirez le préfixe ALCL, ZTEG ou ZTE. Saisissez uniquement le numéro qui suit.', boxInvalid: 'Saisissez un numéro de 6 à 16 lettres ou chiffres.', phoneInvalid: 'Saisissez un numéro congolais à 9 chiffres commençant par 06, 05 ou 04.', providerInvalid: 'Sélectionnez l’opérateur correspondant au numéro saisi.', detected: '{provider} sélectionné automatiquement.', checking: 'Préparation…', unlimitedInternet: 'Internet illimité', successSummary: 'Offre {offer} · {months} · Box {box}'
+      pageTitle: 'Réabonnez-vous — CANALBOX Congo', skip: 'Aller au formulaire', backSite: 'Retour au site', back: 'Retour', unlimited: 'ILLIMITÉ.', intro: 'Votre connexion continue.', subscriberSpace: 'CANALBOX — ESPACE ABONNÉ', campaignTitle: 'Votre connexion passe à la vitesse supérieure !', renewal: 'RÉABONNEMENT', stepBox: 'Ma box', stepPlan: 'Mon offre', stepPay: 'Paiement', boxTitle: 'Réabonnez-vous.', boxLabel: 'Votre numéro CANALBOX', boxHint: 'Saisissez votre numéro sans le préfixe ALCL / ZTEG.', forgotTitle: 'Numéro d’abonnement oublié ?', boxValidate: 'Continuer', loyalty: 'Remise fidélité (15 %)', stale: 'Le compte a changé. Rechargez la page pour actualiser votre remise.', privacy: 'Vos données restent confidentielles.', planTitle: 'À votre rythme.', planIntro: 'Votre offre. Votre durée. Votre liberté.', edit: 'Modifier', offerLabel: 'Choisissez votre offre', perMonth: '/mois', durationLabel: 'Durée du réabonnement', phoneLabel: 'Votre numéro Mobile Money', phoneHint: '9 chiffres, commençant par 06, 05 ou 04.', providerLabel: 'Moyen de paiement', mtnPrefix: 'Numéros 06', airtelPrefix: 'Numéros 05 / 04', operatorHint: 'L’opérateur est sélectionné automatiquement.', next: 'Suivant', reviewTitle: 'Tout est prêt.', reviewIntro: 'Un dernier regard avant de continuer.', yourOffer: 'VOTRE OFFRE', boxLabelShort: 'Numéro CANALBOX', paymentVia: 'Paiement via', phoneLabelShort: 'Numéro de téléphone', fees: 'Frais', total: 'Total à payer', pay: 'Payez', demoNote: 'Simulation de paiement. Aucun montant ne sera débité.', editDetails: 'Modifier mes informations', simulation: 'SIMULATION', processingTitle: 'Un petit instant.', processingOne: 'Préparation de votre paiement…', processingTwo: 'Simulation de la confirmation Mobile Money…', processingThree: 'Finalisation de votre récapitulatif…', simulationDone: 'SIMULATION TERMINÉE', successTitle: 'Et c’est reparti.', successIntro: 'Votre paiement a été simulé avec succès.', reference: 'Référence de démonstration', successNote: 'Aucun débit ni réabonnement réel n’a été effectué.', restart: 'Nouveau réabonnement', downloadReceipt: 'Télécharger le reçu PDF', receiptPreparing: 'Préparation du reçu…', receiptReady: 'Votre reçu PDF est prêt.', receiptError: 'Le reçu n’a pas pu être préparé. Veuillez réessayer.', footerSignature: 'La fibre nous rapproche.', needHelp: 'Besoin d’un coup de main ?', letsFind: 'RETROUVONS-NOUS', forgotDescription: 'Renseignez le numéro de téléphone associé à votre abonnement.', recoveryPhone: 'Votre numéro de téléphone', findNumber: 'Retrouver mon numéro', sampleNumber: 'Numéro d’exemple pour la démonstration', useNumber: 'Utiliser ce numéro', agencyNote: 'Si vous ne vous souvenez pas du numéro de téléphone fourni, passez en agence.', findAgency: 'Trouver une agence', recoveryDemo: 'Démonstration : aucun compte client n’est consulté.', languageLabel: 'Choisir la langue', languageList: 'Langue', stepsLabel: 'Étapes du réabonnement', close: 'Fermer', boxPlaceholder: 'Ex. B1234567', boxEmpty: 'Entrez votre numéro CANALBOX pour continuer.', boxPrefix: 'Retirez le préfixe ALCL, ZTEG ou ZTE. Saisissez uniquement le numéro qui suit.', boxInvalid: 'Saisissez un numéro de 6 à 16 lettres ou chiffres.', phoneInvalid: 'Saisissez un numéro congolais à 9 chiffres commençant par 06, 05 ou 04.', providerInvalid: 'Sélectionnez l’opérateur correspondant au numéro saisi.', detected: '{provider} sélectionné automatiquement.', checking: 'Préparation…', unlimitedInternet: 'Internet illimité', successSummary: 'Offre {offer} · {months} · Box {box}'
     },
     en: {
-      pageTitle: 'Renew your subscription — CANALBOX Congo', skip: 'Skip to the form', backSite: 'Back to website', back: 'Back', unlimited: 'UNLIMITED.', intro: 'Your connection continues.', subscriberSpace: 'CANALBOX — SUBSCRIBER SPACE', campaignTitle: 'Your connection shifts into high gear!', renewal: 'SUBSCRIPTION RENEWAL', stepBox: 'My box', stepPlan: 'My plan', stepPay: 'Payment', boxTitle: 'Stay connected.', boxLabel: 'Your CANALBOX number', boxHint: 'Enter your number without the ALCL / ZTEG prefix.', forgotTitle: 'Forgot your subscription number?', boxValidate: 'Confirm my number', privacy: 'Your information stays confidential.', planTitle: 'At your own pace.', planIntro: 'Your plan. Your duration. Your freedom.', edit: 'Edit', offerLabel: 'Choose your plan', perMonth: '/month', durationLabel: 'Subscription duration', phoneLabel: 'Your Mobile Money number', phoneHint: '9 digits, starting with 06, 05 or 04.', providerLabel: 'Payment method', mtnPrefix: '06 numbers', airtelPrefix: '05 / 04 numbers', operatorHint: 'Your operator is selected automatically.', next: 'Next', reviewTitle: 'All set.', reviewIntro: 'One last look before you continue.', yourOffer: 'YOUR PLAN', boxLabelShort: 'CANALBOX number', paymentVia: 'Payment via', phoneLabelShort: 'Phone number', fees: 'Fees', total: 'Total to pay', pay: 'Pay', demoNote: 'Payment simulation. No money will be charged.', editDetails: 'Edit my details', simulation: 'SIMULATION', processingTitle: 'Just a moment.', processingOne: 'Preparing your payment…', processingTwo: 'Simulating Mobile Money confirmation…', processingThree: 'Finalising your summary…', simulationDone: 'SIMULATION COMPLETE', successTitle: 'You’re all set.', successIntro: 'Your payment was successfully simulated.', reference: 'Demo reference', successNote: 'No actual charge or subscription renewal has taken place.', restart: 'Start a new renewal', downloadReceipt: 'Download PDF receipt', receiptPreparing: 'Preparing your receipt…', receiptReady: 'Your PDF receipt is ready.', receiptError: 'Your receipt could not be prepared. Please try again.', footerSignature: 'Fibre brings us together.', needHelp: 'Need a hand?', letsFind: 'LET’S RECONNECT', forgotDescription: 'Enter the phone number associated with your subscription.', recoveryPhone: 'Your phone number', findNumber: 'Find my number', sampleNumber: 'Sample number for this demonstration', useNumber: 'Use this number', agencyNote: 'If you do not remember the phone number you provided, please visit a branch.', findAgency: 'Find a branch', recoveryDemo: 'Demonstration: no customer account is accessed.', languageLabel: 'Choose your language', languageList: 'Language', stepsLabel: 'Renewal steps', close: 'Close', boxPlaceholder: 'e.g. B1234567', boxEmpty: 'Enter your CANALBOX number to continue.', boxPrefix: 'Remove the ALCL, ZTEG or ZTE prefix. Enter only the number that follows.', boxInvalid: 'Enter a number containing 6 to 16 letters or digits.', phoneInvalid: 'Enter a 9-digit Congolese number starting with 06, 05 or 04.', providerInvalid: 'Select the operator matching your phone number.', detected: '{provider} selected automatically.', checking: 'Preparing…', unlimitedInternet: 'Unlimited internet', successSummary: '{offer} plan · {months} · Box {box}'
+      pageTitle: 'Renew your subscription — CANALBOX Congo', skip: 'Skip to the form', backSite: 'Back to website', back: 'Back', unlimited: 'UNLIMITED.', intro: 'Your connection continues.', subscriberSpace: 'CANALBOX — SUBSCRIBER SPACE', campaignTitle: 'Your connection shifts into high gear!', renewal: 'SUBSCRIPTION RENEWAL', stepBox: 'My box', stepPlan: 'My plan', stepPay: 'Payment', boxTitle: 'Stay connected.', boxLabel: 'Your CANALBOX number', boxHint: 'Enter your number without the ALCL / ZTEG prefix.', forgotTitle: 'Forgot your subscription number?', boxValidate: 'Continue', loyalty: 'Loyalty discount (15%)', stale: 'Account changed. Reload the page to refresh your discount.', privacy: 'Your information stays confidential.', planTitle: 'At your own pace.', planIntro: 'Your plan. Your duration. Your freedom.', edit: 'Edit', offerLabel: 'Choose your plan', perMonth: '/month', durationLabel: 'Subscription duration', phoneLabel: 'Your Mobile Money number', phoneHint: '9 digits, starting with 06, 05 or 04.', providerLabel: 'Payment method', mtnPrefix: '06 numbers', airtelPrefix: '05 / 04 numbers', operatorHint: 'Your operator is selected automatically.', next: 'Next', reviewTitle: 'All set.', reviewIntro: 'One last look before you continue.', yourOffer: 'YOUR PLAN', boxLabelShort: 'CANALBOX number', paymentVia: 'Payment via', phoneLabelShort: 'Phone number', fees: 'Fees', total: 'Total to pay', pay: 'Pay', demoNote: 'Payment simulation. No money will be charged.', editDetails: 'Edit my details', simulation: 'SIMULATION', processingTitle: 'Just a moment.', processingOne: 'Preparing your payment…', processingTwo: 'Simulating Mobile Money confirmation…', processingThree: 'Finalising your summary…', simulationDone: 'SIMULATION COMPLETE', successTitle: 'You’re all set.', successIntro: 'Your payment was successfully simulated.', reference: 'Demo reference', successNote: 'No actual charge or subscription renewal has taken place.', restart: 'Start a new renewal', downloadReceipt: 'Download PDF receipt', receiptPreparing: 'Preparing your receipt…', receiptReady: 'Your PDF receipt is ready.', receiptError: 'Your receipt could not be prepared. Please try again.', footerSignature: 'Fibre brings us together.', needHelp: 'Need a hand?', letsFind: 'LET’S RECONNECT', forgotDescription: 'Enter the phone number associated with your subscription.', recoveryPhone: 'Your phone number', findNumber: 'Find my number', sampleNumber: 'Sample number for this demonstration', useNumber: 'Use this number', agencyNote: 'If you do not remember the phone number you provided, please visit a branch.', findAgency: 'Find a branch', recoveryDemo: 'Demonstration: no customer account is accessed.', languageLabel: 'Choose your language', languageList: 'Language', stepsLabel: 'Renewal steps', close: 'Close', boxPlaceholder: 'e.g. B1234567', boxEmpty: 'Enter your CANALBOX number to continue.', boxPrefix: 'Remove the ALCL, ZTEG or ZTE prefix. Enter only the number that follows.', boxInvalid: 'Enter a number containing 6 to 16 letters or digits.', phoneInvalid: 'Enter a 9-digit Congolese number starting with 06, 05 or 04.', providerInvalid: 'Select the operator matching your phone number.', detected: '{provider} selected automatically.', checking: 'Preparing…', unlimitedInternet: 'Unlimited internet', successSummary: '{offer} plan · {months} · Box {box}'
     }
   };
   const t = (key, values = {}) => Object.entries(values).reduce((text, [name, value]) => text.replaceAll(`{${name}}`, value), copy[state.lang][key] || key);
@@ -23,6 +23,14 @@
   let recoveryBusy = false;
   let lastModalFocus;
   let receiptBusy = false;
+  let purchase = null;
+  function prefill() {
+    const user = Members.user;
+    $('#box-number').value = user?.box || '';
+    const phone = user?.phone || '';
+    $('#phone-number').value = phone.startsWith('+242') && U.validPhone(phone) ? U.formatPhone(phone) : '';
+    $('#phone-number').dispatchEvent(new Event('input'));
+  }
 
   function setError(element, key, field) {
     element.dataset.errorKey = key || '';
@@ -36,7 +44,9 @@
 
   function updateSummary() {
     const offer = U.offers[state.offer];
-    const amounts = U.calculate(state.offer, state.months);
+    const amounts = U.quote(state.offer, state.months, purchase?.previous ?? Members.user?.count ?? 0);
+    $('#loyalty-line').hidden = !amounts.discount;
+    $('#review-discount').textContent = '− ' + money(amounts.discount);
     $$('[data-box-display]').forEach(el => el.textContent = state.box);
     $('#review-offer').textContent = offer.name;
     $('#review-speed').textContent = `${offer.speed} Mb/s · ${t('unlimitedInternet')}`;
@@ -59,6 +69,7 @@
 
   function translate() {
     document.documentElement.lang = state.lang;
+    Members.status();
     document.title = t('pageTitle');
     $$('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
     $('#language-value').textContent = state.lang.toUpperCase();
@@ -91,6 +102,7 @@
     const current = Math.min(state.step, 2);
     $('.renewal-card').setAttribute('aria-labelledby', $('h2', $(`[data-step="${state.step}"]`)).id);
     updateBackNavigation();
+    $('#accountEntry').hidden = state.step !== 0 && !(state.step === 4 && Members.user);
     $$('[data-progress]').forEach(el => {
       const step = Number(el.dataset.progress);
       const completed = step < current || state.step === 4;
@@ -251,6 +263,11 @@
   $('#pay-button').addEventListener('click', async () => {
     if (state.paying || state.transitioning) return;
     state.paying = true;
+    $('#account-error').hidden = true;
+    document.body.classList.add('checkout-busy');
+    const customer = Members.user;
+    const previous = customer?.count ?? 0;
+    const quoted = U.quote(state.offer, state.months, previous);
     processingKey = 'processingOne';
     $('#processing-status').textContent = t(processingKey);
     await transitionTo(3);
@@ -263,20 +280,40 @@
     await sleep(700);
     state.reference = `DEMO-CB-${Date.now().toString(36).toUpperCase()}`;
     state.completedAt = new Date().toISOString();
+    purchase = {previous, name:customer ? customer.firstname + ' ' + customer.lastname : ''};
+    try {
+      if (customer !== Members.user) throw new Error('Account changed');
+      if (customer) await Members.record({reference:state.reference, day:Membership.today(),
+        months:state.months, offer:state.offer, box:state.box, total:quoted.total, discount:quoted.discount});
+    } catch {
+      purchase = null;
+      state.reference = state.completedAt = '';
+      state.paying = false;
+      document.body.classList.remove('checkout-busy');
+      setError($('#account-error'), 'stale');
+      await transitionTo(2, -1);
+      return;
+    }
+    document.body.classList.remove('checkout-busy');
     updateSummary();
     await transitionTo(4);
     state.paying = false;
   });
   async function resetRenewal() {
+    if (state.paying || state.transitioning) return;
+    purchase = null;
+    $('#account-error').hidden = true;
     if (state.transitioning) return;
     state.box = ''; state.phone = ''; state.provider = null; state.offer = 'fit'; state.months = 1; state.reference = ''; state.completedAt = null;
     $('#renewal-form').reset(); $('#plan-form').reset();
+    prefill();
     $$('#duration-options [role="option"]').forEach(option => option.setAttribute('aria-selected', String(option.dataset.value === '1')));
     setError($('#box-error'), null, $('#box-number')); setError($('#phone-error'), null, $('#phone-number'));
     translate();
     $('#receipt-status').hidden = true;
     $('#receipt-status').dataset.statusKey = '';
-    await transitionTo(0, -1);
+    if (state.step !== 0) await transitionTo(0, -1);
+    else updateProgress();
   }
 
   $('#receipt-button').addEventListener('click', async () => {
@@ -291,7 +328,7 @@
     const receipt = {
       lang: state.lang, box: state.box, offer: state.offer, months: state.months,
       phone: state.phone, provider: state.provider, reference: state.reference,
-      completedAt: state.completedAt
+      completedAt: state.completedAt, previous: purchase?.previous || 0, name: purchase?.name || ''
     };
     try {
       const bytes = await window.CanalboxReceipt.create(receipt);
@@ -386,5 +423,7 @@
 
   document.body.classList.toggle('motion-paused', reducedMotion.matches);
   reducedMotion.addEventListener('change', event => { document.body.classList.toggle('motion-paused', event.matches); });
+  document.addEventListener('canal-profile', resetRenewal);
   translate(); updateProgress();
+  Members.init();
 })();

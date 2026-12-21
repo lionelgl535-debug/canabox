@@ -9,11 +9,16 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/futura-bold-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/futura-book.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=recu-canalbox">
-    <script src="payment-utils.js" defer></script>
+    <link rel="stylesheet" href="styles.css?v=membres1">
+    <script src="payment-utils.js?v=membres1" defer></script>
     <script src="assets/vendor/pdf-lib.min.js" defer></script>
-    <script src="receipt.js?v=recu-canalbox" defer></script>
-    <script src="app.js?v=recu-canalbox" defer></script>
+    <script src="receipt.js?v=membres1" defer></script>
+    <link rel="stylesheet" href="members.css?v=membres1">
+    <script src="assets/phone.min.js" defer></script>
+    <script src="membership.js" defer></script>
+    <script src="member-store.js" defer></script>
+    <script src="members.js" defer></script>
+    <script src="app.js?v=membres1" defer></script>
   </head>
   <body>
     <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -54,7 +59,10 @@
         </div>
 
         <div class="form-panel">
+          <div class="account-nav">
           <a id="flow-back" class="flow-back" href="https://www.canalbox.cg/"><span class="back-icon"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></span><span>Retour au site</span></a>
+          <div id="accountEntry"></div>
+          </div>
           <div class="form-topline">
             <span class="section-label" data-i18n="renewal">RÉABONNEMENT</span>
             <div class="custom-select language-select" data-select="language">
@@ -81,7 +89,7 @@
                   <p id="box-hint" class="field-hint" data-i18n="boxHint">Saisissez votre numéro sans le préfixe ALCL / ZTEG.</p>
                   <p id="box-error" class="field-error" role="alert" hidden></p>
                   <button type="button" class="text-button forgot-link" id="forgot-open" data-i18n="forgotTitle">Numéro d’abonnement oublié ?</button>
-                  <button class="submit-button" id="submit-button" type="submit"><span class="button-label" data-i18n="boxValidate">Valider mon numéro</span><svg class="icon button-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+                  <button class="submit-button centered-button" id="submit-button" type="submit"><span class="button-label" data-i18n="boxValidate">Continuer</span><svg class="icon button-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
                   <p class="privacy-note"><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg><span data-i18n="privacy">Vos données restent confidentielles.</span></p>
                 </form>
               </section>
@@ -114,8 +122,9 @@
                 <div class="form-heading compact-heading"><h2 id="review-title" tabindex="-1" data-i18n="reviewTitle">Tout est prêt.</h2><p data-i18n="reviewIntro">Un dernier regard avant de continuer.</p></div>
                 <div class="review-plan"><div><span class="section-label" data-i18n="yourOffer">VOTRE OFFRE</span><strong id="review-offer">FIT</strong><span id="review-speed">50 Mb/s · Internet illimité</span></div><span class="review-duration" id="review-duration">1 mois</span></div>
                 <dl class="review-details"><div><dt data-i18n="boxLabelShort">Numéro CANALBOX</dt><dd data-box-display></dd></div><div><dt data-i18n="paymentVia">Paiement via</dt><dd id="review-provider"></dd></div><div><dt data-i18n="phoneLabelShort">Numéro de téléphone</dt><dd id="review-phone"></dd></div></dl>
-                <div class="price-breakdown"><div><span id="review-calculation"></span><strong id="review-subtotal"></strong></div><div><span data-i18n="fees">Frais</span><strong id="review-fees"></strong></div></div>
+                <div class="price-breakdown"><div><span id="review-calculation"></span><strong id="review-subtotal"></strong></div><div id="loyalty-line" hidden><span data-i18n="loyalty">Remise fidélité (15 %)</span><strong id="review-discount"></strong></div><div><span data-i18n="fees">Frais</span><strong id="review-fees"></strong></div></div>
                 <div class="review-total"><span data-i18n="total">Total à payer</span><strong id="review-total"></strong></div>
+                <p class="field-error" id="account-error" role="alert" hidden></p>
                 <button class="submit-button centered-button" id="pay-button" type="button"><span data-i18n="pay">Payez</span><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg></button>
                 <p class="demo-note" data-i18n="demoNote">Simulation de paiement. Aucun montant ne sera débité.</p>
                 <button class="text-button review-back" type="button" data-back="1" data-i18n="editDetails">Modifier mes informations</button>
@@ -142,6 +151,11 @@
       <p class="footer-signature" data-i18n="footerSignature">La fibre nous rapproche.</p>
       <a href="https://www.canalbox.cg/questions-frequentes/" data-i18n="needHelp">Besoin d’un coup de main ?</a>
     </footer>
+
+    <dialog id="memberDialog" class="member-dialog" aria-labelledby="dialogTitle">
+      <button class="modal-close" id="memberClose" type="button" aria-label="Fermer"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+      <div id="modalBody"></div>
+    </dialog>
 
     <div class="modal-overlay" id="forgot-modal" hidden>
       <section class="recovery-modal" role="dialog" aria-modal="true" aria-labelledby="forgot-title" aria-describedby="forgot-description">

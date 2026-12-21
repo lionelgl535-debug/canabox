@@ -1,0 +1,2 @@
+/* GeoNames CC BY 4.0 | see ../geonames-SOURCE.txt */
+window.canalPlaces??={};window.canalPlaces.AD=["Aixirivall","Andorra la Vella","Anyós","Arinsal","Canillo","El Tarter","Encamp","Erts","l'Aldosa","La Cortinada","la Massana","Les Bons","les Escaldes","Ordino","Pas de la Casa","Sant Julià de Lòria","Santa Coloma","Sispony","Soldeu","Vila"];
