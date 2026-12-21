@@ -69,24 +69,32 @@ h2{font-size:35px;letter-spacing:-1.25px;line-height:1.15;font-weight:600;margin
 h2 span{margin-left:1px}
 .form-heading p{font-size:17px;line-height:1.35;color:#66636f;margin:0}
 form label{display:block;font-weight:600;font-size:14px;margin-bottom:9px}
-.input-wrap{position:relative}
+.input-wrap{position:relative;--icon-width:55px}
+.input-wrap::after,.input-icon{
+  position:absolute;top:50%;transform:translateY(-50%);pointer-events:none;
+}
+.input-wrap::after{
+  content:'';left:var(--icon-width);width:1px;height:24px;background:#d2d5dd;
+}
 .input-icon{
-  position:absolute;left:11px;top:50%;transform:translateY(-50%);pointer-events:none;
-  width:36px;height:36px;padding:7px;border-radius:9px;
-  color:var(--violet-dark);background:var(--lavender);stroke-width:1.7;
+  left:calc(var(--icon-width) / 2 - 12px);width:24px;height:24px;
+  color:#49495b;stroke-width:1.65;transition:color .18s;
 }
 #box-number{
-  height:58px;padding:0 16px 0 60px;border:1px solid #b5b4c4;border-radius:12px;
-  background:#fff;color:#201d30;font-size:18px;letter-spacing:.6px;
-  box-shadow:0 2px 4px #2519540a;
+  height:55px;padding:0 14px 0 calc(var(--icon-width) + 16px);
+  border:1px solid #bfc4ce;border-radius:6px;background:#f7f8fa;
+  font:500 17px/1.25 system-ui,sans-serif;letter-spacing:.5px;color:#171725;
+  font-variant-numeric:tabular-nums;caret-color:var(--violet-dark);
 }
-#box-number::placeholder{font-size:17px;letter-spacing:.15px;color:#716f80}
-#box-number:hover{border-color:#9485c7}
-#box-number:focus{border-color:var(--premium);box-shadow:0 0 0 3px #6e4ee61f}
+#box-number::placeholder{color:#656979;font-weight:400;font-size:16px;letter-spacing:.2px}
+#box-number:hover{border-color:#8d93a2}
+#box-number:focus{background:white;border-color:var(--violet-dark);box-shadow:0 0 0 3px #5834c717}
+.input-wrap:focus-within .input-icon{color:var(--violet-dark)}
 #box-number[aria-invalid=true]{border-color:#aa3030;box-shadow:0 0 0 3px #aa303013}
+.input-wrap:has([aria-invalid=true]) .input-icon{color:#aa3030}
 @media(max-width:400px){
-  #box-number{padding:0 10px 0 51px;font-size:16px;letter-spacing:.2px}
-  .input-icon{left:9px;width:32px;height:32px;padding:6px}
+  .input-wrap{--icon-width:46px}
+  #box-number{padding-inline:58px 10px;font-size:16px;letter-spacing:0}
 }
 input{height:61px;width:100%;border:1px solid #d7d7d1;background:#f9f9f7;color:#111;border-radius:3px;padding:0 18px 0 53px;font-size:20px;letter-spacing:1px;outline:none;transition:border-color .2s,box-shadow .2s,background .2s;text-transform:uppercase}
 input::placeholder{color:#66636f;opacity:1;text-transform:none;letter-spacing:.5px}
