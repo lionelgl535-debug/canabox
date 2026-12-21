@@ -44,15 +44,14 @@ const MemberStore=(()=>{
    if(challenge.sample!==token)throw Error('code');
    challenge.until=0;
    const existing=await local(field,value);
+   // An unused contact can complete a new profile after the code check.
    if(existing&&challenge.register)throw Error('exists');
-   if(!existing&&!challenge.register)throw Error('unknown');
-   if(existing)sessionStorage.setItem(key,existing.id);
    return existing;
  }
+ function signIn(profile){sessionStorage.setItem(key,profile.id)}
  async function save(profile){
    const id=crypto.randomUUID();
    const result=await local('id',id,()=>({count:0,history:[],...profile,id}));
-   sessionStorage.setItem(key,id);
    return result;
  }
  function setReminders(profile,enabled){
@@ -72,5 +71,5 @@ const MemberStore=(()=>{
  async function remove(profile){
    await local('id',profile.id,()=>null);logout();
  }
- return {init,request,verify,save,setReminders,purchase,logout,remove};
+ return {init,request,verify,signIn,save,setReminders,purchase,logout,remove};
 })();
