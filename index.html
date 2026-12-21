@@ -9,7 +9,7 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/futura-bold-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/futura-book.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=box5">
+    <link rel="stylesheet" href="styles.css?v=box6">
     <script src="payment-utils.js?v=membres1" defer></script>
     <script src="assets/vendor/pdf-lib.min.js" defer></script>
     <script src="receipt.js?v=violet1" defer></script>
@@ -18,7 +18,7 @@
     <script src="membership.js" defer></script>
     <script src="member-store.js?v=login3" defer></script>
     <script src="members.js?v=login3" defer></script>
-    <script src="app.js?v=box4" defer></script>
+    <script src="app.js?v=box6" defer></script>
   </head>
   <body>
     <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -84,14 +84,9 @@
               <section class="flow-step" data-step="0" aria-labelledby="form-title">
                 <div class="form-heading"><h2 id="form-title" tabindex="-1" data-i18n="boxTitle">Réabonnez-vous.</h2></div>
                 <form id="renewal-form" novalidate>
-                  <label for="box-number" data-i18n="boxLabel">Votre numéro CANALBOX</label>
-                  <div class="input-wrap">
-                    <svg class="icon input-icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5.8 5.7a9.4 9.4 0 0 1 12.4 0M8.6 8.5a5.4 5.4 0 0 1 6.8 0M12 11h.01"/>
-                      <rect x="2" y="14" width="20" height="7" rx="2"/>
-                      <path d="M6 17.5h.01M9 17.5h.01M15 17.5h3"/>
-                    </svg>
-                    <input id="box-number" name="box-number" type="text" placeholder="Ex. B1234567" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="box-hint box-error" required>
+                  <div class="subscription-field">
+                    <label for="box-number" data-i18n="boxLabel">Numéro d’abonnement</label>
+                    <input id="box-number" name="box-number" type="text" placeholder="saisissez votre numéro d’abonnement" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="box-hint box-error" required>
                   </div>
                   <p id="box-hint" class="field-hint" data-i18n="boxHint">Saisissez votre numéro sans le préfixe ALCL / ZTEG.</p>
                   <p id="box-error" class="field-error" role="alert" hidden></p>
