@@ -9,11 +9,11 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/futura-bold-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/futura-book.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=vitesse">
     <script src="payment-utils.js" defer></script>
     <script src="assets/vendor/pdf-lib.min.js" defer></script>
     <script src="receipt.js" defer></script>
-    <script src="app.js" defer></script>
+    <script src="app.js?v=vitesse" defer></script>
   </head>
   <body>
     <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -30,13 +30,6 @@
 
     <a class="skip-link" href="#flow-content" data-i18n="skip">Aller au formulaire</a>
 
-    <header class="site-header">
-      <a class="brand" href="https://www.canalbox.cg/" aria-label="CANALBOX Congo — accueil">
-        <img src="assets/canalbox-logo.svg" alt="CANALBOX" width="153" height="68">
-        <span class="brand-country">Congo</span>
-      </a>
-    </header>
-
     <main class="main-stage">
       <div class="background-art" aria-hidden="true">
         <div class="fibre-bars"><i></i><i></i><i></i><i></i></div>
@@ -52,17 +45,12 @@
 
       <section class="renewal-card" aria-labelledby="form-title">
         <div class="brand-panel">
-          <div class="panel-topline"><span class="connection-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span data-i18n="brandEyebrow">100% FIBRE. 100% VOUS.</span></div>
-          <div class="brand-message">
-            <h1><span class="headline-first" data-i18n="headlineFirst">ET ÇA</span><span data-i18n="headlineLast">CONTINUE.</span></h1>
-            <p data-i18n="brandDescription">L’internet illimité à la maison</p>
-          </div>
-          <div class="panel-graphic" aria-hidden="true">
-            <div class="graphic-disc"></div>
-            <div class="graphic-lines"><i></i><i></i><i></i><i></i></div>
-            <div class="graphic-star">+</div>
-          </div>
-          <div class="panel-bottomline"><span data-i18n="brandBottom">LA VIE EN ILLIMITÉ</span></div>
+          <img class="campaign-art" src="assets/canalbox-vitesse.png" alt="" width="1900" height="1068" fetchpriority="high">
+          <a class="brand" href="https://www.canalbox.cg/" aria-label="CANALBOX Congo — accueil">
+            <img src="assets/canalbox-logo.svg" alt="CANALBOX" width="153" height="68">
+            <span class="brand-country">Congo</span>
+          </a>
+          <h1 class="sr-only" data-i18n="campaignTitle">Votre connexion passe à la vitesse supérieure !</h1>
         </div>
 
         <div class="form-panel">
